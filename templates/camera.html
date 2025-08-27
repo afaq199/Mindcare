@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Live camera · MindCare{% endblock %}
+{% block content %}
+<h2>Live camera</h2>
+<p class="text-muted">
+  Runs locally in your browser. Allow camera permission. Not a medical device.
+</p>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <button id="btnStart" class="btn btn-primary">Start</button>
+  <button id="btnStop"  class="btn btn-outline-secondary">Stop</button>
+
+  <div class="form-check form-switch ms-3">
+    <input class="form-check-input" type="checkbox" id="emoToggle">
+    <label class="form-check-label" for="emoToggle">
+      Show emotion label (requires FER)
+    </label>
+  </div>
+
+  <a class="btn btn-link" href="{{ url_for('video_feed') }}" target="_blank">Open raw stream</a>
+  <a class="btn btn-link" href="{{ url_for('video_feed', emotions=1) }}" target="_blank">Stream with emotions</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">Inline preview</h5>
+    <div id="status" class="small text-muted mb-2">Connecting…</div>
+    <img id="stream" class="img-fluid rounded" alt="Video stream (stopped)">
+    <div class="form-text mt-2">
+      If you don’t see labels after enabling emotions, make sure FER is installed and restart the server.
+    </div>
+  </div>
+</div>
+
+<script>
+  const img = document.getElementById('stream');
+  const btnStart = document.getElementById('btnStart');
+  const btnStop  = document.getElementById('btnStop');
+  const emoToggle = document.getElementById('emoToggle');
+  const statusEl = document.getElementById('status');
+
+  function buildUrl() {
+    const base = emoToggle.checked
+      ? "{{ url_for('video_feed', emotions=1) }}"
+      : "{{ url_for('video_feed') }}";
+    return base + (base.includes('?') ? '&' : '?') + 't=' + Date.now();
+  }
+
+  function startStream() {
+    statusEl.textContent = 'Connecting…';
+    img.onload = () => statusEl.textContent = 'Live stream running.';
+    img.onerror = () => statusEl.textContent = 'Stream error. Is the server running?';
+    img.src = buildUrl();
+    img.alt = "Video stream (running)";
+  }
+
+  function stopStream() {
+    img.src = "";
+    statusEl.textContent = 'Stream stopped.';
+    img.alt = "Video stream (stopped)";
+  }
+
+  btnStart.addEventListener('click', startStream);
+  btnStop.addEventListener('click', stopStream);
+  emoToggle.addEventListener('change', () => {
+    if (img.src) startStream();
+  });
+
+  startStream();
+</script>
+{% endblock %}

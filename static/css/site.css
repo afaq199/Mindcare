@@ -1,0 +1,78 @@
+/* Base font and smoothness */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f8f9fa, #eaf4ff);
+  min-height: 100vh;
+}
+
+/* Navbar styling */
+.mc-navbar {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+}
+.mc-navbar .navbar-brand,
+.mc-navbar .nav-link {
+  color: #fff !important;
+}
+.mc-navbar .nav-link.active {
+  font-weight: bold;
+  border-bottom: 2px solid #fff;
+}
+.mc-logo {
+  font-size: 1.5rem;
+}
+
+/* Hero bar */
+.mc-hero-bar {
+  background: linear-gradient(to right, #ffecd2, #fcb69f);
+  padding: 0.5rem 0;
+  text-align: center;
+}
+.mc-hero-text {
+  font-weight: 600;
+  color: #5a3e2b;
+  font-size: 1.1rem;
+}
+
+/* Alerts */
+.mc-alert {
+  border-radius: 10px;
+}
+
+/* Card styling */
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: #fff;
+}
+.card-title {
+  font-weight: 600;
+}
+.card img {
+  border-radius: 10px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  border: none;
+}
+.btn-primary:hover {
+  background: linear-gradient(90deg, #ee0979, #ff6a00);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid rgba(0,0,0,0.1);
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* List group customization */
+.list-group-item {
+  border: none;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}

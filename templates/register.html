@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Create account · MindCare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card card-hero">
+      <div class="card-body p-4">
+        <h2 class="mb-1 text-gradient">Create your account</h2>
+        <p class="text-muted mb-4"></p>
+
+        <form method="post" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Full name</label>
+            <input name="name" class="form-control" value="{{ name or '' }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="email" type="email" class="form-control" value="{{ email or '' }}" required>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input name="password" type="password" minlength="6" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Confirm password</label>
+              <input name="confirm" type="password" minlength="6" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-text mt-2">Use at least 6 characters. Don’t reuse a real password.</div>
+
+          <button class="btn btn-primary w-100 mt-4">Create account</button>
+        </form>
+
+        <div class="text-center mt-3">
+          <small class="text-muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

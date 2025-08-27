@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login · MindCare{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+  <div class="card shadow p-4" style="max-width: 400px; width: 100%; border-radius: 12px; background: #ffffff;">
+    <h2 class="text-center mb-4" style="font-weight: 700;">Login</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label for="username" class="form-label" style="font-weight: 500;">Username</label>
+        <input type="text" class="form-control" id="username" name="username" required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label" style="font-weight: 500;">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+      </div>
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-lg text-white" 
+                style="background: linear-gradient(45deg, #ff6a00, #ee0979); border: none;">
+          Login
+        </button>
+      </div>
+    </form>
+    <p class="text-center mt-3 mb-0">
+      Don’t have an account? 
+      <a href="{{ url_for('register') }}" style="text-decoration: none; color: #ee0979; font-weight: 500;">
+        Register here
+      </a>
+    </p>
+  </div>
+</div>
+{% endblock %}
